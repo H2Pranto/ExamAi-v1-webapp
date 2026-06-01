@@ -712,7 +712,7 @@ export const SetupView: React.FC<SetupViewProps> = React.memo(({
   const isShowingRecentStructure = forceRecentStructure || selectedFiles.length > 0;
 
   return (
-    <div className="bg-white dark:bg-gray-900 dark:border-gray-800 rounded-xl shadow-lg p-2 sm:p-4 mb-3 sm:mb-6 border border-gray-200 text-gray-800 dark:text-gray-100 relative flex flex-col min-h-[max(550px,calc(100dvh-1rem))] sm:min-h-[max(40rem,calc(100dvh-4rem))] transition-colors duration-200">
+    <div className="bg-white dark:bg-gray-900 dark:border-gray-800 rounded-xl shadow-lg p-2 sm:p-4 mb-3 sm:mb-6 border border-gray-200 text-gray-800 dark:text-gray-100 relative flex flex-col h-[calc(100dvh-1rem)] sm:h-[calc(100dvh-4rem)] min-h-[600px] sm:min-h-[40rem] transition-colors duration-200">
       <input type="file" ref={fieldImageInputRef} onChange={handleFieldImageChange} accept="image/*" className="hidden" />
 
       {/* Visual Form Modal */}
@@ -841,10 +841,10 @@ export const SetupView: React.FC<SetupViewProps> = React.memo(({
         </div>
       </div>
 
-      <div className="mb-2 flex-1 min-h-[160px] flex flex-col">
+      <div className="mb-2 flex-1 min-h-[180px] flex flex-col">
         <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*,application/pdf,.pdf,text/plain,.txt,.csv,.json,.md" multiple className="hidden" />
         {showAiInterface ? (
-           <div className="w-full h-full bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 flex flex-col overflow-hidden relative">
+           <div className="w-full flex-1 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 flex flex-col overflow-hidden relative">
               <div className="absolute top-1.5 right-1.5 flex items-center gap-1 z-10">
                   {hasAiInput && (
                     <button onClick={clearAiGeneratorFields} className="w-7 h-7 flex items-center justify-center bg-white dark:bg-gray-800 text-gray-500 hover:text-red-500 rounded-full shadow-sm border border-gray-200 dark:border-gray-700" title="মুছে ফেলুন"><LucideTrash2 size={12} /></button>
@@ -900,7 +900,7 @@ export const SetupView: React.FC<SetupViewProps> = React.memo(({
                              {file.type.startsWith('image/') ? (
                                 <img src={URL.createObjectURL(file)} alt="preview" className="w-full h-full object-cover rounded" />
                              ) : (
-                                <div className="w-full h-full flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-700 rounded p-0.5">
+           <div className="w-full flex-1 flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-700 rounded p-0.5">
                                     <LucideFile size={18} className="text-gray-400 mb-0.5" />
                                     <span className="text-[0.5rem] text-gray-500 dark:text-gray-300 text-center break-all leading-tight line-clamp-2">{file.name}</span>
                                 </div>
@@ -939,7 +939,7 @@ export const SetupView: React.FC<SetupViewProps> = React.memo(({
               </div>
            </div>
         ) : (
-           <div className="w-full h-full flex flex-col">
+           <div className="w-full flex-1 flex flex-col">
               <div className="shrink-0 flex justify-between items-center mb-1.5 gap-1.5">
                   <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 leading-tight">
                     প্রশ্ন ব্যাংক <span className="text-gray-400 dark:text-gray-500 font-normal text-[0.5rem] block sm:inline">(ফরম্যাট: প্রশ্ন | ক | খ | গ | ঘ | সঠিক ###)</span>
